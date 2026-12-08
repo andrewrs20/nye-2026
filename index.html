@@ -281,7 +281,7 @@ var BUDGETS=[["Under $200",200],["Under $300",300],["All Under $500",null]];
 var VIBES=[["Dancing",function(e){return has(e,"dancing")}],["Dressed Up",function(e){return has(e,"dressed-up")}],
  ["Live Music",function(e){return has(e,"live-band")||["concert","jazz-cabaret","swing-dance"].indexOf(e.category)>-1}],
  ["Open Bar",function(e){return has(e,"open-bar")}],["Midnight View",function(e){return has(e,"midnight-view")}],["Seated",function(e){return has(e,"seated")}]];
-var S={budget:null,vibes:{},borough:"",hide:true,unc:false,mid:false,sort:"fit",dir:1,view:"list",group:"genre",sl:[]};
+var S={budget:null,vibes:{},borough:"",hide:true,unc:true,mid:false,sort:"fit",dir:1,view:"list",group:"genre",sl:[]};
 var SLKEY="nye2026.shortlist";
 try{var saved=JSON.parse(localStorage.getItem(SLKEY)||"[]");if(Array.isArray(saved))S.sl=saved.filter(function(id){return DATA.some(function(e){return e.id===id})}).slice(0,3)}catch(x){}
 function saveSL(){try{localStorage.setItem(SLKEY,JSON.stringify(S.sl))}catch(x){}}
@@ -418,7 +418,7 @@ function ui(){
   var n=0;
   [].forEach.call($("budget").querySelectorAll("button"),function(b,i){b.setAttribute("aria-pressed",String(BUDGETS[i][1]===S.budget))});
   [].forEach.call($("vibes").querySelectorAll("button"),function(b,i){var on=!!S.vibes[VIBES[i][0]];b.setAttribute("aria-pressed",String(on));if(on)n++});
-  if(S.budget!=null)n++;if(S.borough)n++;if(!S.hide)n++;if(S.unc)n++;if(S.mid)n++;
+  if(S.budget!=null)n++;if(S.borough)n++;if(!S.hide)n++;if(!S.unc)n++;if(S.mid)n++;
   $("hideclubby").setAttribute("aria-pressed",String(S.hide));$("showunc").setAttribute("aria-pressed",String(S.unc));$("thrumid").setAttribute("aria-pressed",String(S.mid));
   $("borough").value=S.borough;$("sort").value=$("sort").querySelector('option[value="'+S.sort+'"]')?S.sort:"";
   $("v-cards").setAttribute("aria-pressed",String(S.view==="list"));$("v-table").setAttribute("aria-pressed",String(S.view==="table"));
@@ -426,7 +426,7 @@ function ui(){
 function render(){
   var c=renderConc(),r=renderRest();
   drawMap(c.concat(r));ui()}
-function reset(){S.budget=null;S.vibes={};S.borough="";S.hide=true;S.unc=false;S.mid=false;render()}
+function reset(){S.budget=null;S.vibes={};S.borough="";S.hide=true;S.unc=true;S.mid=false;render()}
 
 var dates=DATA.map(function(e){return e.verified_at}).sort(),lv=dates[dates.length-1];
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
